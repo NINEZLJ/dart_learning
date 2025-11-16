@@ -1,0 +1,8 @@
+<div *ngIf="emp != null">
+    <div>雇员ID：{{emp.id}}</div>
+    <div>雇员名：{{emp.name}}</div>
+    <div>雇员薪资：{{emp.salary}}</div>
+</div>
+
+<input #input >
+<button (click)="addStr(input.value)">添加</button>

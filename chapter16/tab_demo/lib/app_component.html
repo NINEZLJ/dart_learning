@@ -1,0 +1,42 @@
+<h1>选项卡</h1>
+<h6>选项条</h6>
+<p>选项卡与内容无直接关联</p>
+<material-tab-strip (tabChange)="onTabChange($event)"
+                    [tabLabels]="tabLabels">
+</material-tab-strip>
+<p>当前活跃选项卡索引：{{tabIndex}}</p>
+
+<h6>自定义选项条宽度</h6>
+<material-tab-strip style="width:300px;"
+                    (tabChange)="onTabChange($event)"
+                    [tabLabels]="tabLabels">
+</material-tab-strip>
+<p>当前活跃选项卡索引：{{tabIndex}}</p>
+
+<h6>选项面板</h6>
+<p>选项卡与内容相关联</p>
+<material-tab-panel [activeTabIndex]="1">
+    <material-tab label="选项1">选项1的内容</material-tab>
+    <material-tab label="选项2">选项2的内容</material-tab>
+    <material-tab label="选项3">
+        <template deferredContent>延迟加载内容</template>
+    </material-tab>
+</material-tab-panel>
+
+<h6>选项标签居中且自定义选项条宽度</h6>
+<material-tab-panel centerStrip [activeTabIndex]="0">
+    <material-tab label="选项1">选项1的内容</material-tab>
+    <material-tab label="选项2">选项2的内容</material-tab>
+    <material-tab label="选项3">
+        <template deferredContent>延迟加载内容</template>
+    </material-tab>
+</material-tab-panel>
+
+<h6>mixin 自定义选项条宽度、默认选项卡颜色、选择状态下选项卡和指示器颜色、选项卡条底部阴影的宽度</h6>
+<material-tab-panel class="tab-panel" [activeTabIndex]="0">
+    <material-tab label="选项1">选项1的内容</material-tab>
+    <material-tab label="选项2">选项2的内容</material-tab>
+    <material-tab label="选项3">
+        <template deferredContent>延迟加载内容</template>
+    </material-tab>
+</material-tab-panel>

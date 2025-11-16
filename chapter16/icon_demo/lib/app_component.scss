@@ -1,0 +1,19 @@
+//chapter16/icon_demo/lib/app_component.scss
+//导入图标组件提供的mixins
+@import 'package:angular_components/material_icon/mixins';
+
+.custom-size {
+  //使用material-icon-size mixin 设置图标尺寸
+  @include material-icon-size(36px);
+}
+
+.svg-icon {
+  //使用mixin svg-icon 将SVG图像作为图标
+  //这里将项目web目录下名为bilibili.svg的文件作为图标
+  @include svg-icon(url('/bilibili.svg'));
+}
+
+.svg-size{
+  //使用mixin svg-icon-size  设置SVG图标尺寸
+  @include svg-icon-size(16px);
+}

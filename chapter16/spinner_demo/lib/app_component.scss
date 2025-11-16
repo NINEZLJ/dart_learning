@@ -1,0 +1,16 @@
+//chapter16/spinner_demo/lib/app_component.scss
+//导入旋转器组件的mixins
+@import 'package:angular_components/material_spinner/mixins';
+
+//自定义旋转器的颜色
+.green{
+  border-color:green;
+}
+.orange{
+  border-color:orange;
+}
+
+//自定义旋转器的边框宽度
+.custom-width{
+  @include material-spinner-thickness(6px);
+}

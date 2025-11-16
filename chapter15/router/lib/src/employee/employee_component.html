@@ -1,0 +1,9 @@
+<div *ngIf="emp!= null">
+    <h2>{{emp.name}}</h2>
+    <div>
+        <label>id: </label>{{emp.id}}</div>
+    <div>
+        <label>薪资: </label>{{emp.salary}}
+    </div>
+    <button (click)="goBack()">返回</button>
+</div>

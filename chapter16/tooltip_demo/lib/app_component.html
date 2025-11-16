@@ -1,0 +1,37 @@
+<h1>工具提示</h1>
+<h6>工具提示指令</h6>
+<material-icon
+        icon="print"
+        materialTooltip="打印">
+</material-icon>
+<p materialTooltip="段落">段落元素</p>
+
+<h6>工具提示卡片</h6>
+<p>
+可点击的工具提示
+    <material-icon
+            icon="help_outline"
+            clickableTooltipTarget
+            size="medium"
+            #clickableRef="tooltipTarget">
+    </material-icon>
+</p>
+<material-tooltip-card [for]="clickableRef" focusContents>
+    <header>标头</header>
+    <p>提示内容</p>
+    <footer>脚注</footer>
+</material-tooltip-card>
+
+<span clickableTooltipTarget #spanRef="tooltipTarget">悬浮标签</span>
+<material-tooltip-card [for]="spanRef" focusContents>
+    <header>标头</header>
+    <p>普通文本</p>
+    <footer>脚注</footer>
+</material-tooltip-card>
+
+<h6>图标工具提示</h6>
+<p>附带图标工具提示的段落
+    <material-icon-tooltip icon="help">
+        帮助信息
+    </material-icon-tooltip>
+</p>

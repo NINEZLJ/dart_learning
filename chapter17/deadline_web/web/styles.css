@@ -1,0 +1,18 @@
+@import url(https://fonts.googleapis.com/css?family=Roboto);
+@import url(https://fonts.googleapis.com/css?family=Material+Icons);
+
+body {
+   margin:0;
+}
+
+* {
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+}
+awesome-color-picker{
+display: block; width: 250px; height: 100%; padding: 0px 5px; box-sizing: border-box;
+}
+text{
+    font-size: 12px;
+    margin: 20px 0;
+    display: block;
+}

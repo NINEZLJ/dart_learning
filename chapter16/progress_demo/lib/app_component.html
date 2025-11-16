@@ -1,0 +1,25 @@
+<h1>进度条</h1>
+<h6>主进度条</h6>
+<material-progress [activeProgress]="25"></material-progress>
+
+<h6>不确定进度条</h6>
+<material-progress [indeterminate]="true"></material-progress>
+
+<h6>副进度条</h6>
+<material-progress [activeProgress]="25"
+                   [secondaryProgress]="75"></material-progress>
+
+<h6>数据绑定</h6>
+<section class="custom-theme">
+    <material-button raised (trigger)="addProgress()">追加进度</material-button>
+    <material-progress [activeProgress]="progress"></material-progress>
+</section>
+
+<h6>mixin 自定义进度条主题</h6>
+<material-progress class="custom-theme" [indeterminate]="true"></material-progress>
+
+<h6>mixin 自定义进度条轨道高度</h6>
+<material-progress class="custom-height"
+                   [activeProgress]="25"
+                   [secondaryProgress]="75"></material-progress>
+

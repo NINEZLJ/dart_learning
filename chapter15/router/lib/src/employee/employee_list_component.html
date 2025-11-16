@@ -1,0 +1,7 @@
+<ul *ngIf="emps != null" class="list">
+    <li *ngFor="let emp of emps"
+        (click)="onSelect(emp)">
+        <span class="badge">{{emp.id}}</span>
+        <span class="text">{{emp.name}}</span>
+    </li>
+</ul>

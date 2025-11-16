@@ -1,0 +1,49 @@
+<h1>管道 Pipes</h1>
+
+<h3>内置管道</h3>
+<h6>原日期格式：{{birthday}}</h6>
+<p>date:{{birthday | date}}</p>
+<h6> 原字符串：{{str}}</h6>
+<p>uppercase:{{str | uppercase}}</p>
+<p>lowercase:{{str | lowercase}}</p>
+<h6> 原数字：{{number}}</h6>
+<p>currency:{{number | currency}}</p>
+<p>percent:{{number | percent}}</p>
+
+<h3>管道参数</h3>
+<p>birthday:{{ birthday | date:"MM/dd/yy" }}</p>
+<p>birthday:{{ birthday | date:format }}</p>
+<button (click)="toggleFormat()">切换格式</button>
+
+<h3>管道链</h3>
+<p>birthday:{{ birthday | date}}</p>
+<p>birthday:{{ birthday | date | uppercase}}</p>
+
+<p>birthday:{{ birthday | date:'fullDate'}}</p>
+<p>birthday:{{ birthday | date:'fullDate' | uppercase}}</p>
+
+<h3>自定义管道</h3>
+<p>半径为9厘米的圆的面积为：{{9 | roundArea}}平方厘米</p>
+
+<input type="text" #box
+       (keyup.enter)="addStr(box.value); box.value=''"
+       placeholder="请输入字符串并回车">
+<button (click)="reset()">重置列表</button>
+<h6>未使用管道</h6>
+<div *ngFor="let str of list">
+    {{str}}
+</div>
+<h6>使用管道prefix</h6>
+<div *ngFor="let str of (list | prefix:'M')">
+    {{str}}
+</div>
+
+<h6>使用不纯的管道prefixImpure</h6>
+<div *ngFor="let str of (list | prefixImpure:'M')">
+    {{str}}
+</div>
+<h6>Async 管道</h6>
+<input type="text" #mes
+       (keyup.enter)="addMes(mes.value); mes.value=''"
+       placeholder="请输入消息并回车">
+<p>message:{{message | async}}</p>

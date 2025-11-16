@@ -1,0 +1,5 @@
+//chapter16/radio_demo/lib/app_component.scss
+@import 'package:angular_components/material_radio/mixins';
+
+//自定义按钮在选择状态下的颜色、波纹颜色
+@include material-radio-color(green, orange, '.custom');

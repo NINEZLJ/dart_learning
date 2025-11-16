@@ -1,0 +1,26 @@
+# //chapter17/deadline_server/pubspec.yaml
+name: deadline_server
+description: A web server built using the shelf package.
+# version: 1.0.0
+# homepage: https://www.example.com
+
+environment:
+  # sdk版本依赖信息
+  sdk: '>=2.7.0 <3.0.0'
+
+dependencies:
+  # shelf框架包
+  shelf: ^0.7.5
+  # shelf框架路由包
+  shelf_router: ^0.7.2
+  # shelf框架异常处理包
+  shelf_exception_handler: ^0.2.0
+  # JSON和Dart对象相互转换包
+  json_string: ^2.0.1
+  # MySql数据库驱动
+  mysql1: ^0.17.1
+
+dev_dependencies:
+  # 路由生成器
+  shelf_router_generator: ^0.7.2+2
+  build_runner: ^1.3.1

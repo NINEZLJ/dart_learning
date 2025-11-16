@@ -1,0 +1,15 @@
+<ul class="emps">
+    <li *ngFor="let emp of emps"
+        (click)="onSelect(emp)" >
+        <span class="badge">{{emp.id}}</span>
+        {{emp.name}}
+        <span class="badge salary">{{emp.salary}}</span>
+    </li>
+</ul>
+
+<p *ngIf="recever != null">{{'子组件提供的数据：'+recever}}</p>
+<employee [employee]="selected" (addString)="onAdd($event)"></employee>
+
+<h3>双向数据绑定</h3>
+<my-sizer [(size)]="fontSizePx" #mySizer></my-sizer>
+<div [style.font-size.px]="mySizer.size">Resizable Text</div>

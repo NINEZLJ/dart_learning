@@ -1,0 +1,86 @@
+<h1>复选框</h1>
+<section>
+    <h5>所有状态的复选框:</h5>
+    <div>
+        <h6>没标签</h6>
+        <material-checkbox></material-checkbox>
+
+        <h6>未选中状态</h6>
+        <material-checkbox label="未选中 unchecked"></material-checkbox>
+
+        <h6>选中状态</h6>
+        <material-checkbox [checked]="true" label="选中 checked"></material-checkbox>
+
+        <h6>不确定</h6>
+        <material-checkbox [indeterminate]="true" label="不确定状态 indeterminate"></material-checkbox>
+
+        <h6>不可用</h6>
+        <material-checkbox [disabled]="true" label="不可用 disabled"></material-checkbox>
+
+        <h6>选中且不可用</h6>
+        <material-checkbox [checked]="true" [disabled]="true" label="checked 和 disabled">
+        </material-checkbox>
+
+        <h6>不确定且不可用</h6>
+        <material-checkbox [indeterminate]="true" [disabled]="true" label="indeterminate 和 disabled">
+        </material-checkbox>
+
+        <h6>选中且不确定 = 不确定</h6>
+        <material-checkbox [indeterminate]="true" [checked]="true" label="indeterminate 和 checked">
+        </material-checkbox>
+
+        <h6>自定义复选框颜色</h6>
+        <material-checkbox
+                label="红色复选框"
+                themeColor="#FF0000">
+        </material-checkbox>
+
+        <h6>自定义复选框内容; 顶部对齐</h6>
+        <material-checkbox class="top">
+            <div class="custom">
+                建议
+                <material-icon icon="help" baseline class="help-icon"></material-icon><br/>
+                <textarea cols="40" rows="2"></textarea>
+            </div>
+        </material-checkbox>
+    </div>
+</section>
+
+<section>
+    <h5>事件和属性控制复选框的状态:</h5>
+    <p>仔细观察各个状态的变化</p>
+    <div>
+        <material-checkbox
+                           [disabled]="disabledState"
+                           [(checked)]="checkedState"
+                           [(indeterminate)]="indeterminateState"
+                           [indeterminateToChecked]="indeterminateBehavior"
+                           (change)="statusStr=$event"
+                           label="事件和属性">
+        </material-checkbox>
+    </div>
+    <div>
+        <material-toggle
+                [(checked)]="disabledState"
+                label="切换到 {{disabledState ? '可用' : '禁用'}}">
+        </material-toggle><br/>
+        <material-toggle
+                [(checked)]="indeterminateState"
+                label="切换到 {{indeterminateState ? '未设置indeterminate' : '设置indeterminate'}}">
+        </material-toggle><br/>
+        <material-toggle
+                [(checked)]="indeterminateBehavior"
+                label="切换到 {{indeterminateBehavior ? '从indeterminate到unchecked' : '从indeterminate到checked'}}">
+        </material-toggle><br/>
+    </div>
+    <div class="debug-info">
+        status = {{statusStr}}<br/>
+        checked = {{checkedState}}<br/>
+        disabled = {{disabledState}}<br/>
+        indeterminate = {{indeterminateState}}<br/>
+        indeterminateToChecked = {{indeterminateBehavior}}<br/>
+    </div>
+</section>
+
+<h6>mixin 自定义选择状态下的复选框颜色</h6>
+<material-checkbox class="custom">自定义颜色</material-checkbox>

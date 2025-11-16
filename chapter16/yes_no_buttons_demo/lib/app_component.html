@@ -1,0 +1,54 @@
+<h1>确认和取消按钮组</h1>
+<h6>默认</h6>
+<material-yes-no-buttons></material-yes-no-buttons>
+
+<h6>凸起</h6>
+<material-yes-no-buttons raised></material-yes-no-buttons>
+
+<h6>仅Yes按钮凸起</h6>
+<material-yes-no-buttons yesRaised></material-yes-no-buttons>
+
+<h6>Yes按钮高亮</h6>
+<material-yes-no-buttons yesHighlighted></material-yes-no-buttons>
+
+<h6>自动聚焦</h6>
+<material-yes-no-buttons yesAutoFocus></material-yes-no-buttons>
+
+<h6>禁用按钮</h6>
+<material-yes-no-buttons [disabled]="true"></material-yes-no-buttons>
+<material-yes-no-buttons [yesDisabled]="true"></material-yes-no-buttons>
+<material-yes-no-buttons [noDisabled]="true"></material-yes-no-buttons>
+
+<h6>不显示其中某个按钮</h6>
+<material-yes-no-buttons [noDisplayed]="false"></material-yes-no-buttons>
+<material-yes-no-buttons [yesDisplayed]="false"></material-yes-no-buttons>
+
+<h6>自定义文本</h6>
+<material-yes-no-buttons noText="取消"
+                         yesText="保存"></material-yes-no-buttons>
+
+<h6>翻转</h6>
+<material-yes-no-buttons reverse
+                         noText="取消"
+                         yesText="保存"></material-yes-no-buttons>
+
+<h6>触发yes事件可观察到待定状态</h6>
+<material-yes-no-buttons noText="取消"
+                         yesText="保存"
+                         (yes)="save()"
+                         [pending]="pending"></material-yes-no-buttons>
+
+<h6>保存和取消</h6>
+<material-yes-no-buttons saveCancel></material-yes-no-buttons>
+
+<h6>提交和取消</h6>
+<material-yes-no-buttons submitCancel></material-yes-no-buttons>
+
+<h6>mixin 自定义主题</h6>
+<material-yes-no-buttons raised class="green-yes-no"></material-yes-no-buttons>
+<br>
+<material-yes-no-buttons class="green-yes-no"></material-yes-no-buttons>
+<br>
+<material-yes-no-buttons class="blue-text-yes-no"></material-yes-no-buttons>
+<br>
+<material-yes-no-buttons raised class="yes-no"></material-yes-no-buttons>

@@ -1,0 +1,26 @@
+//chapter16/yes_no_buttons_demo/lib/app_component.scss
+@import 'package:angular_components/css/material/material';
+@import 'package:angular_components/material_yes_no_buttons/mixins';
+
+.green-yes-no{
+  //设置yes和no按钮背景色 当设置按钮背景色时必须提供raised属性，否则无效
+  @include material-no-button-color(green);
+  @include material-yes-button-color(green);
+}
+
+.blue-text-yes-no{
+  //设置yes和no按钮文本颜色 波纹颜色依赖于文本颜色
+  @include material-yes-button-text-color(blue);
+  @include material-no-button-text-color(blue);
+}
+
+.yes-no{
+   //yes按钮背景色
+  @include material-yes-button-color($mat-red-500);
+  //yes按钮文本颜色
+  @include material-yes-button-text-color(white);
+  //no按钮背景色
+  @include material-no-button-color($mat-red-500);
+  //no按钮文本颜色
+  @include material-no-button-text-color(white);
+}

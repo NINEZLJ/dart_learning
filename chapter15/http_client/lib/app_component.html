@@ -1,0 +1,32 @@
+<!--//chapter15/http_client/lib/app_component.html-->
+<h1>HTTP客户端</h1>
+<h6>雇员列表</h6>
+<table *ngIf="emps != null">
+    <tr>
+        <th>编号</th>
+        <th>名字</th>
+        <th>薪资</th>
+    </tr>
+    <tr *ngFor="let emp of emps">
+        <td>{{emp.id}}</td>
+        <td>{{emp.name}}</td>
+        <td>{{emp.salary}}</td>
+    </tr>
+</table>
+
+<h6>通过id获取单个雇员信息</h6>
+<input type="number" #input placeholder="输入列表中存在的单个id">
+<button (click)="getById(input.value)">获取单个雇员信息</button>
+<div *ngIf="emp_get != null">
+    <span>{{emp_get.id}}</span>
+    <span>{{emp_get.name}}</span>
+    <span>{{emp_get.salary}}</span>
+</div>
+
+<h6>添加雇员</h6>
+<form action="#">
+    <input type="number" [(ngModel)]="emp_add.id" placeholder="雇员编号">
+    <input type="text" [(ngModel)]="emp_add.name" placeholder="雇员名字">
+    <input type="number" [(ngModel)]="emp_add.salary" placeholder="雇员薪资">
+    <button (click)="add()">添加雇员</button>
+</form>

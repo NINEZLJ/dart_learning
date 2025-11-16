@@ -1,0 +1,34 @@
+<header class="material-header shadow dense-header">
+    <div class="material-header-row">
+        <material-button icon
+                         class="material-drawer-button" (trigger)="drawer.toggle()">
+            <material-icon icon="menu"></material-icon>
+        </material-button>
+        <span class="material-header-title">应用栏</span>
+    </div>
+</header>
+<material-drawer persistent #drawer="drawer">
+    <!-- 抽屉内容 -->
+    <material-list>
+        <!-- 不带标签的组元素 -->
+        <div group>
+            <material-list-item>
+                <a [routerLink]="RoutePaths.plans.toUrl()"><material-icon icon="list"></material-icon>返回所有计划</a>
+            </material-list-item>
+            <material-list-item>
+                <a [routerLink]="RoutePaths.add.toUrl()"><material-icon icon="add"></material-icon>添加</a>
+            </material-list-item>
+        </div>
+        <!-- 带标签的组元素 -->
+        <div group>
+            <div label>Tags</div>
+            <material-list-item>
+                <material-icon icon="star"></material-icon>Favorites
+            </material-list-item>
+        </div>
+    </material-list>
+</material-drawer>
+<material-content style="width:720px;margin:0 auto;padding:30px;">
+    <!-- 内容 -->
+        <router-outlet [routes]="Routes.all"></router-outlet>
+</material-content>

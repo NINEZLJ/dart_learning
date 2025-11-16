@@ -1,0 +1,43 @@
+<form *ngIf="plan_edit != null" style="width:360px;border:1px solid #eee;margin:0 auto;padding:30px;">
+    <div>
+        <material-input label="事件*"
+                        floatingLabel
+                        required
+                        requiredErrorMsg="此输入框必填"
+                        blurUpdate
+                        [(ngModel)]="plan_edit.title"></material-input>
+    </div>
+
+    <div>
+        <material-input multiline
+                        floatingLabel
+                        blurUpdate
+                        rows="2"
+                        maxRows="4"
+                        label="备注信息"
+                        [(ngModel)]="plan_edit.remarks"></material-input>
+    </div>
+    <div>
+        <text>截止时间</text>
+        <material-date-time-picker [(dateTime)]="plan_edit.plantime"
+                                   [outputDateFormat]="dateFormat"
+                                   [outputTimeFormat]="timeFormat"
+                                   [minDateTime]="minDateTime"
+                                   required>
+        </material-date-time-picker>
+    </div>
+    <div>
+        <text>标注颜色</text>
+        <input type="color" [(ngModel)]="plan_edit.theme">
+    </div>
+    <material-yes-no-buttons yesAutoFocus
+                             submitCancel
+                             raised
+                             reverse
+                             noText="返回列表"
+                             yesText="更新"
+                             [pending]="pending"
+                             (yes)="update()"
+                             (no)="gotoList()"
+                             [yesDisabled]="plan_edit.title==null || plan_edit.title==''"></material-yes-no-buttons>
+</form>

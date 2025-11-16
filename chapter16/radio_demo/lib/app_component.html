@@ -1,0 +1,34 @@
+<h1>单选按钮</h1>
+
+<h3>独立单选按钮</h3>
+<h6>可选择的单选按钮</h6>
+<material-radio [(checked)]="radio1">可选择按钮</material-radio>
+
+<h6>预选择的单选按钮</h6>
+<material-radio [(checked)]="radio2">预选择按钮</material-radio>
+
+<h6>禁用的单选按钮</h6>
+<material-radio [disabled]="true" [(checked)]="radio3">不可操作的按钮</material-radio>
+
+<h6>预选择且禁用的单选按钮</h6>
+<material-radio [disabled]="true" [(checked)]="radio4">预选择且不可操作的按钮</material-radio>
+
+<h3>分组按钮</h3>
+<h6>手动提供选择项</h6>
+<p>已选择项：{{selectedOption}}</p>
+<material-radio-group [(selected)]="selectedOption" >
+    <material-radio [checked]="true" value="option1">选项1</material-radio>
+    <material-radio value="option2">选项2</material-radio>
+</material-radio-group>
+
+<h6>选择模型</h6>
+<p>已选择项：{{selectedValue}}</p>
+<material-radio-group [selectionModel]="selectionModel" >
+    <material-radio
+            *ngFor="let option of options"
+            [value]="option.value"
+            no-ink>{{option.label}}</material-radio>
+</material-radio-group>
+
+<h6>mixin 自定义按钮在选择状态下的颜色、波纹颜色</h6>
+<material-radio class="custom">可选择按钮</material-radio>

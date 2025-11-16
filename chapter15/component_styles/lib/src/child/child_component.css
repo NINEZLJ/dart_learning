@@ -1,0 +1,21 @@
+@import 'external.css';
+/* 匹配宿主元素 */
+:host{
+  /* 宿主元素以块元素显式 */
+  display: block;
+  margin:6px;
+  /* 向宿主元素添加1像素实线黑色边框 */
+  border: 1px solid black;
+  /* 宿主元素设置为绿色 */
+  background-color:green;
+}
+/* 匹配带有class名active的宿主元素 */
+:host(.active) {
+  /* 将宿主元素边框宽度设置为3像素 */
+  border-width: 3px;
+}
+/* 匹配祖先元素带有CSS类theme的宿主元素 再匹配满足条件的宿主元素下的h2元素 */
+:host-context(.theme) h2{
+  /* 设置h2元素的背景颜色 */
+  background-color: #eef;
+}

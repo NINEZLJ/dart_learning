@@ -1,0 +1,110 @@
+<h1>步骤指示器</h1>
+<h6>水平步骤指示器 可往回调转 尺寸default</h6>
+<material-stepper legalJumps="backwards"
+                  orientation="horizontal"
+                  size="default">
+    <template step name="第一步">
+        <p>操作内容</p>
+    </template>
+    <template step name="第二步">
+        <p>操作内容</p>
+    </template>
+    <template step name="第三步">
+        <p>操作内容</p>
+    </template>
+</material-stepper>
+
+<h6>垂直步骤指示器 可任意调转 尺寸mini</h6>
+<material-stepper legalJumps="all"
+                  orientation="vertical"
+                  size="mini">
+    <template step name="第一步">
+        <p>操作内容</p>
+    </template>
+    <template step name="第二步">
+        <p>操作内容</p>
+    </template>
+    <template step name="第三步">
+        <p>操作内容</p>
+    </template>
+</material-stepper>
+
+<h6>带验证和可选步骤</h6>
+<material-stepper legalJumps="all"
+                  orientation="vertical"
+                  size="default">
+    <template step name="第一步"
+              (continue)="validDelayedCheck($event)">
+        <p>操作内容</p>
+    </template>
+    <template step name="第二步" [optional]="true"
+              (cancel)="validDelayedCheck($event)">
+        <p>操作内容</p>
+    </template>
+    <template step name="第三步"
+              (continue)="validDelayedCheck($event)">
+        <p>操作内容</p>
+    </template>
+    <template step name="第四步"
+              (continue)="validDelayedCheck($event)"
+              (cancel)="validDelayedCheck($event)">
+        <p>操作内容</p>
+    </template>
+</material-stepper>
+
+<h6>mixin 步骤的摘要文本和主题以及自定义按钮文本</h6>
+<section class="themed">
+    <material-stepper legalJumps="all"
+                      orientation="vertical"
+                      size="default"
+                      yesText="继续"
+                      noText="返回">
+        <template step name="第一步">
+            <p>操作内容</p>
+        </template>
+        <template step name="第二步" #step2="step">
+            <p>操作内容</p>
+        </template>
+        <template [summary]="step2" >
+            第二步的摘要文本
+        </template>
+        <template step name="第三步">
+            <p>操作内容</p>
+        </template>
+    </material-stepper>
+</section>
+
+<h6>mixin 自定义不可跳转步骤名的颜色  </h6>
+<material-stepper class="custom-disabled"
+                  orientation="vertical"
+                  size="default"
+                  yesText="继续"
+                  noText="返回">
+    <template step name="第一步">
+        <p>操作内容</p>
+    </template>
+    <template step name="第二步">
+        <p>操作内容</p>
+    </template>
+    <template step name="第三步">
+        <p>操作内容</p>
+    </template>
+</material-stepper>
+
+<h6>mixin 自定义可跳转步骤名的颜色  </h6>
+<material-stepper class="custom-selectable"
+                  legalJumps="all"
+                  orientation="vertical"
+                  size="default"
+                  yesText="继续"
+                  noText="返回">
+    <template step name="第一步">
+        <p>操作内容</p>
+    </template>
+    <template step name="第二步">
+        <p>操作内容</p>
+    </template>
+    <template step name="第三步">
+        <p>操作内容</p>
+    </template>
+</material-stepper>

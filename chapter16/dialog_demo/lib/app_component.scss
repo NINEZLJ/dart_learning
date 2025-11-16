@@ -1,0 +1,24 @@
+//chapter16/dialog_demo/lib/app_component.scss
+@import 'package:angular_components/css/material/material';
+@import 'package:angular_components/material_dialog/mixins';
+
+//设置对话框的高度和宽度 内容超出高度后 将可滚动
+.scrolling{
+ height: 300px;
+ width:70%;
+}
+
+.scrolling-content{
+ height:160px;
+}
+
+//设置信息对话框的宽度
+.info-dialog {
+  width: 340px;
+}
+
+//通过mixin控制对话框进入全屏的条件
+//第一个参数是高度，第二个参数是宽度 变量$mat-grid的值为8px
+.fullscreen-dialog{
+  @include material-dialog-fullscreen($mat-grid * 100, $mat-grid * 80);
+}
