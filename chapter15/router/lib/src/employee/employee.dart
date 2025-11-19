@@ -1,6 +1,0 @@
-class Employee{
-  final int id;
-  String name;
-  num    salary;
-  Employee(this.id,this.name,this.salary);
-}
